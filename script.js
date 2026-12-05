@@ -22,6 +22,14 @@
     });
   }
 
+  // Page restored from back/forward cache: make sure the menu is closed and the view is reset
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && menu && burger) {
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+
   // Copy email button (contact page)
   var btn = document.getElementById("copyEmail");
   var note = document.getElementById("copied");
