@@ -351,3 +351,10 @@ footer{border-top:1px solid var(--line);padding:2.4rem 0 5.5rem;color:var(--mute
   .cta-band{padding:2.4rem 1.4rem}
 }
 
+
+/* ============ Project list additions ============ */
+.project + .project{margin-top:1.8rem}
+.gedge line{stroke:rgba(255,255,255,.22);stroke-width:1.6}
+.gnode circle{fill:#141B2E;stroke-width:2}
+.gnode text{fill:var(--text);font-family:var(--font-head);font-size:13px;font-weight:600;text-anchor:middle}
+.elabel{fill:var(--muted);font-size:11px;font-family:var(--font-body)}

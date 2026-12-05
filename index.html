@@ -73,7 +73,7 @@
         <a class="btn btn-ghost btn-lg" href="services.html">See what I can do</a>
       </div>
       <div class="hero-meta">
-        <span><svg class="icon"><use href="#i-cap"/></svg> GCTU, Koforidua Campus</span>
+        <span><svg class="icon"><use href="#i-cap"/></svg> GCTU, Tesano Campus</span>
         <span><svg class="icon"><use href="#i-pin"/></svg> Ghana</span>
       </div>
     </div>
@@ -135,31 +135,31 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Featured project</h2>
-      <p class="lead">Software I build for the love of it, with no frameworks and no dependencies.</p>
+      <p class="lead">Software I build from scratch for the love of it.</p>
     </div>
-
     <article class="project">
       <div class="project-body">
-        <span class="kicker">HTML, CSS and JavaScript</span>
-        <h3>Node Flow Editor</h3>
-        <p>A lightweight, zero-dependency visual node-based flowcharting web app, built from scratch with HTML, CSS and vanilla JavaScript. Drag nodes onto the canvas, connect them and save your work as a custom <span class="filechip">.sarikyiidea</span> JSON file.</p>
+        <span class="kicker">Python, standard library only</span>
+        <h3>PureBrain: Offline AI from Scratch</h3>
+        <p>A fully offline, adaptive AI written in pure Python, with no external AI, machine-learning or computer-vision libraries. It starts with an empty knowledge graph, learns across runs, and reasons over facts to answer questions and infer new ones.</p>
         <ul class="feat">
-          <li><svg class="icon"><use href="#i-check"/></svg> Built entirely from scratch, no libraries</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Visual drag-and-connect node canvas</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Custom <code>.sarikyiidea</code> JSON save and load</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Persistent brain.json knowledge graph that keeps learning</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Custom audio and vision processing, written by hand</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Live node-and-edge graph visualizer built with tkinter</li>
         </ul>
-        <div class="hero-actions"><a class="btn btn-ghost" href="projects.html">Explore the project <svg class="icon"><use href="#i-out"/></svg></a></div>
+        <div class="hero-actions"><a class="btn btn-ghost" href="projects.html">See all projects <svg class="icon"><use href="#i-out"/></svg></a></div>
       </div>
-
       <div class="project-viz" aria-hidden="true">
         <svg viewBox="0 0 400 300" role="img">
-          <path class="wire" d="M120 70 C170 70 150 150 200 150"/>
-          <path class="wire" d="M120 230 C170 230 150 150 200 150"/>
-          <path class="wire" d="M290 150 C320 150 335 160 335 190" style="stroke:var(--emerald)"/>
-          <g class="node"><rect x="20" y="45" width="100" height="50" rx="12"/><circle class="p" cx="120" cy="70" r="5"/><text x="36" y="76">Start</text></g>
-          <g class="node"><rect x="20" y="205" width="100" height="50" rx="12"/><circle class="p3" cx="120" cy="230" r="5"/><text x="36" y="236">Input</text></g>
-          <g class="node"><rect x="200" y="120" width="90" height="60" rx="12"/><circle class="p" cx="200" cy="150" r="5"/><circle class="p2" cx="290" cy="150" r="5"/><text x="218" y="156">Process</text></g>
-          <g class="node"><rect x="300" y="190" width="85" height="50" rx="12"/><circle class="p2" cx="335" cy="190" r="5"/><text x="322" y="220">End</text></g>
+          <g class="gedge"><line x1="200" y1="150" x2="85" y2="70"/><line x1="200" y1="150" x2="320" y2="70"/><line x1="200" y1="150" x2="85" y2="235"/><line x1="200" y1="150" x2="320" y2="235"/></g>
+          <path class="wire" d="M85 70 C150 20 255 20 320 70" style="stroke:var(--gold)"/>
+          <text class="elabel" x="130" y="118">is a</text><text class="elabel" x="262" y="118">emits</text>
+          <text class="elabel" x="130" y="196">has</text><text class="elabel" x="262" y="196">orbited by</text>
+          <g class="gnode"><circle cx="200" cy="150" r="32" style="stroke:var(--cyan)"/><text x="200" y="155">sun</text></g>
+          <g class="gnode"><circle cx="85" cy="70" r="27" style="stroke:var(--emerald)"/><text x="85" y="75">star</text></g>
+          <g class="gnode"><circle cx="320" cy="70" r="27" style="stroke:var(--gold)"/><text x="320" y="75">light</text></g>
+          <g class="gnode"><circle cx="85" cy="235" r="27" style="stroke:var(--emerald)"/><text x="85" y="240">mass</text></g>
+          <g class="gnode"><circle cx="320" cy="235" r="27" style="stroke:var(--cyan)"/><text x="320" y="240">earth</text></g>
         </svg>
       </div>
     </article>
