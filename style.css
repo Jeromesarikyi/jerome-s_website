@@ -355,3 +355,14 @@ footer{border-top:1px solid var(--line);padding:2.4rem 0 5.5rem;color:var(--mute
 .gnode circle{fill:#141B2E;stroke-width:2}
 .gnode text{fill:var(--text);font-family:var(--font-head);font-size:13px;font-weight:600;text-anchor:middle}
 .elabel{fill:var(--muted);font-size:11px;font-family:var(--font-body)}
+
+/* ============ JunctionRide card ============ */
+.busbody{fill:none;stroke:rgba(255,255,255,.2);stroke-width:2}
+.seat{fill:#141B2E;stroke:rgba(255,255,255,.25);stroke-width:1.4}
+.seat.taken{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.08)}
+.seat.sel{fill:rgba(0,229,255,.25);stroke:var(--cyan);stroke-width:2}
+.rowlbl{fill:var(--muted);font-size:12px;font-family:var(--font-body);text-anchor:middle}
+.tkt rect{fill:#0B0F19;stroke:var(--gold);stroke-width:1.6}
+.tkt text{fill:var(--text);font-family:var(--font-head);font-size:11px;font-weight:700}
+.tkt .tsub{fill:var(--gold);font-weight:600}
+.project-body .note{color:var(--muted);font-size:.9rem;margin:1.1rem 0 0}
