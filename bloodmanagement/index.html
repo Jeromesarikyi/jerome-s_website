@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Management System</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    color: #222222;
+  }
+  header {
+    background-color: #7a0c0c;
+    color: #ffffff;
+    padding: 18px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+  header p {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #f1c9c9;
+  }
+  .container {
+    display: flex;
+    max-width: 950px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+  }
+  nav {
+    width: 230px;
+    background-color: #fbeaea;
+    border-right: 1px solid #dddddd;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  nav h2 {
+    font-size: 14px;
+    color: #7a0c0c;
+    border-bottom: 2px solid #7a0c0c;
+    padding-bottom: 6px;
+    margin-top: 0;
+  }
+  nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px;
+    margin-bottom: 6px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  nav button:hover {
+    background-color: #7a0c0c;
+    color: #ffffff;
+    border-color: #7a0c0c;
+  }
+  main {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  main h2 {
+    margin-top: 0;
+    color: #7a0c0c;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  input, select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    font-size: 13px;
+  }
+  .actionBtn {
+    margin-top: 14px;
+    padding: 9px 16px;
+    background-color: #7a0c0c;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .actionBtn:hover {
+    background-color: #58090a;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #dddddd;
+    padding: 7px;
+    text-align: left;
+  }
+  th {
+    background-color: #7a0c0c;
+    color: #ffffff;
+  }
+  tr:nth-child(even) {
+    background-color: #f9f2f2;
+  }
+  .status-ok {
+    color: #1a7a1a;
+    font-weight: bold;
+  }
+  .status-none {
+    color: #b30000;
+    font-weight: bold;
+  }
+  #console {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    height: 110px;
+    overflow-y: auto;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BLOOD MANAGEMENT SYSTEM</h1>
+  <p>Interactive HTML version of ProjectBlood.cpp</p>
+</header>
+
+<div class="container">
+  <nav>
+    <h2>Main Menu</h2>
+    <button onclick="showAddDonor()">1. Add Blood Donor</button>
+    <button onclick="showAllDonors()">2. Display All Donors</button>
+    <button onclick="showSearchByGroup()">3. Search Donor by Blood Group</button>
+    <button onclick="showCountUnits()">4. Count Available Blood Units</button>
+    <button onclick="showIssueBlood()">5. Issue Blood</button>
+    <button onclick="showHospitalList()">6. Search Nearby Hospitals</button>
+  </nav>
+
+  <main id="mainPanel">
+    <h2>Welcome</h2>
+    <p>Select an option from the menu to begin, just like running ProjectBlood.cpp in the terminal.</p>
+  </main>
+</div>
+
+<div class="container" style="margin-top:-8px;">
+  <div style="width:100%; padding:0 15px 15px 15px; box-sizing:border-box;">
+    <h2 style="font-size:14px; color:#7a0c0c; border-bottom:2px solid #7a0c0c; padding-bottom:6px;">Activity Log</h2>
+    <div id="console"></div>
+  </div>
+</div>
+
+<script>
+  // ---- Data mirrors the arrays in ProjectBlood.cpp ----
+  const GROUPS = ["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+  let names = [], ages = [], bloodGroups = [], units = [], donorCount = 0;
+
+  const HOSPITALS = ["Achimota Hospital","Lapaz Hospital","Police Hospital","Abeka Hospital","Amasaman Hospital"];
+  const hospitalStock = [
+    [5, 3, 0, 2, 4, 0, 6, 1],   // Achimota
+    [0, 2, 3, 0, 5, 2, 4, 0],   // Lapaz
+    [6, 4, 2, 3, 0, 1, 5, 2],   // Police Hospital
+    [2, 0, 4, 1, 3, 0, 2, 3],   // Abeka
+    [0, 1, 0, 2, 1, 0, 3, 0]    // Amasaman
+  ];
+
+  // ---- Rules: identical to the constants in ProjectBlood.cpp ----
+  const MAX_DONORS = 20, MIN_DONOR_AGE = 17, MAX_DONOR_AGE = 65, MAX_UNITS = 10, MAX_NAME_LEN = 24;
+
+  const mainPanel = document.getElementById("mainPanel");
+  const consoleBox = document.getElementById("console");
+
+  // Writes one line to the Activity Log panel (newest line at the bottom)
+  function log(text){
+    const line = document.createElement("div");
+    line.textContent = "> " + text;
+    consoleBox.appendChild(line);
+    consoleBox.scrollTop = consoleBox.scrollHeight;
+  }
+
+  // Letters, spaces, hyphens and apostrophes; at least one letter; not too long
+  function isValidName(n){
+    if(n === "" || n.length > MAX_NAME_LEN) return false;
+    return /^[A-Za-z '-]+$/.test(n) && /[A-Za-z]/.test(n);
+  }
+
+  // Whole numbers only: "3abc", "2.5" and "" are all rejected
+  function readWholeNumber(id){
+    const text = document.getElementById(id).value.trim();
+    return /^[0-9]{1,6}$/.test(text) ? parseInt(text, 10) : NaN;
+  }
+
+  // ---- 1. Add Blood Donor ----
+  function showAddDonor(){
+    mainPanel.innerHTML = `
+      <h2>Add Blood Donor</h2>
+      <label>Donor Name</label>
+      <input type="text" id="donorName" maxlength="24" placeholder="Letters, spaces, hyphen, apostrophe (max 24)">
+      <label>Age</label>
+      <input type="number" id="donorAge" min="0" max="120">
+      <label>Blood Group</label>
+      <select id="donorGroup">
+        ${GROUPS.map(g => `<option value="${g}">${g}</option>`).join("")}
+      </select>
+      <label>Units Donated</label>
+      <input type="number" id="donorUnits" min="1" max="10">
+      <button class="actionBtn" onclick="addDonor()">Add Donor</button>
+      <div id="msg"></div>
+    `;
+  }
+
+  function addDonor(){
+    const name = document.getElementById("donorName").value.trim();
+    const age = readWholeNumber("donorAge");
+    const group = document.getElementById("donorGroup").value;
+    const unitCount = readWholeNumber("donorUnits");
+    const msg = document.getElementById("msg");
+
+    if(donorCount >= MAX_DONORS){
+      msg.innerHTML = `<p class="status-none">Blood bank is full!</p>`;
+      log("Add donor failed: blood bank is full.");
+      return;
+    }
+    if(!isValidName(name)){
+      msg.innerHTML = `<p class="status-none">Invalid name! Use letters, spaces, hyphen or apostrophe (max ${MAX_NAME_LEN} characters).</p>`;
+      log("Add donor failed: invalid name.");
+      return;
+    }
+    if(isNaN(age) || age > 120){
+      msg.innerHTML = `<p class="status-none">Invalid age! Enter a whole number from 0 to 120.</p>`;
+      log("Add donor failed: invalid age entered.");
+      return;
+    }
+    if(age < MIN_DONOR_AGE){
+      msg.innerHTML = `<p class="status-none">Donor not eligible! Must be above ${MIN_DONOR_AGE - 1} years old.</p>`;
+      log("Add donor failed: age " + age + " is not eligible.");
+      return;
+    }
+    if(age > MAX_DONOR_AGE){
+      msg.innerHTML = `<p class="status-none">Donor not eligible! Must be ${MAX_DONOR_AGE} years old or younger.</p>`;
+      log("Add donor failed: age " + age + " is not eligible.");
+      return;
+    }
+    if(isNaN(unitCount) || unitCount < 1 || unitCount > MAX_UNITS){
+      msg.innerHTML = `<p class="status-none">Invalid units! Enter a whole number from 1 to ${MAX_UNITS}.</p>`;
+      log("Add donor failed: invalid units entered.");
+      return;
+    }
+
+    names.push(name); ages.push(age); bloodGroups.push(group); units.push(unitCount);
+    donorCount++;
+    msg.innerHTML = `<p class="status-ok">Donor added successfully!</p>`;
+    log(`Donor added: ${name}, ${age}, ${group}, ${unitCount} unit(s).`);
+  }
+
+  // ---- 2. Display All Donors ----
+  function showAllDonors(){
+    if(donorCount === 0){
+      mainPanel.innerHTML = `<h2>All Blood Donors</h2><p class="status-none">No donors available!</p>`;
+      log("Display donors: none available.");
+      return;
+    }
+    let rows = "";
+    for(let i = 0; i < donorCount; i++){
+      rows += `<tr><td>${i+1}</td><td>${names[i]}</td><td>${ages[i]}</td><td>${bloodGroups[i]}</td><td>${units[i]}</td></tr>`;
+    }
+    mainPanel.innerHTML = `
+      <h2>All Blood Donors</h2>
+      <table>
+        <tr><th>No.</th><th>Name</th><th>Age</th><th>Blood Group</th><th>Units</th></tr>
+        ${rows}
+      </table>
+    `;
+    log("Displayed all donors (" + donorCount + " total).");
+  }
+
+  // ---- 3. Search Donor by Blood Group ----
+  function showSearchByGroup(){
+    mainPanel.innerHTML = `
+      <h2>Search Donor by Blood Group</h2>
+      <label>Blood Group</label>
+      <select id="searchGroup">
+        ${GROUPS.map(g => `<option value="${g}">${g}</option>`).join("")}
+      </select>
+      <button class="actionBtn" onclick="searchByGroup()">Search</button>
+      <div id="searchResults"></div>
+    `;
+  }
+
+  function searchByGroup(){
+    const group = document.getElementById("searchGroup").value;
+    let rows = "", found = 0;
+    for(let i = 0; i < donorCount; i++){
+      if(bloodGroups[i] === group){
+        rows += `<tr><td>${i+1}</td><td>${names[i]}</td><td>${ages[i]}</td><td>${bloodGroups[i]}</td><td>${units[i]}</td></tr>`;
+        found++;
+      }
+    }
+    const results = document.getElementById("searchResults");
+    if(found === 0){
+      results.innerHTML = `<p class="status-none">No donors found with blood group ${group}.</p>`;
+    } else {
+      results.innerHTML = `
+        <table>
+          <tr><th>No.</th><th>Name</th><th>Age</th><th>Blood Group</th><th>Units</th></tr>
+          ${rows}
+        </table>
+        <p class="status-ok">Total donors found: ${found}</p>
+      `;
+    }
+    log(`Search by group ${group}: ${found} donor(s) found.`);
+  }
+
+  // ---- 4. Count Available Blood Units ----
+  function showCountUnits(){
+    if(donorCount === 0){
+      mainPanel.innerHTML = `<h2>Blood Bank Statistics</h2><p class="status-none">No donors available!</p>`;
+      log("Count units: no donors available.");
+      return;
+    }
+    let rows = "", total = 0;
+    for(const g of GROUPS){
+      let sum = 0;
+      for(let i = 0; i < donorCount; i++) if(bloodGroups[i] === g) sum += units[i];
+      rows += `<tr><td>${g}</td><td>${sum} units</td></tr>`;
+      total += sum;
+    }
+    mainPanel.innerHTML = `
+      <h2>Blood Bank Statistics</h2>
+      <table>
+        <tr><th>Group</th><th>Units</th></tr>
+        ${rows}
+        <tr><th>Total</th><th>${total} units</th></tr>
+      </table>
+    `;
+    log("Displayed blood bank statistics. Total: " + total + " units.");
+  }
+
+  // ---- 5. Issue Blood ----
+  function showIssueBlood(){
+    mainPanel.innerHTML = `
+      <h2>Issue Blood</h2>
+      <label>Required Blood Group</label>
+      <select id="issueGroup">
+        ${GROUPS.map(g => `<option value="${g}">${g}</option>`).join("")}
+      </select>
+      <button class="actionBtn" onclick="issueBlood()">Issue One Unit</button>
+      <div id="issueResult"></div>
+    `;
+  }
+
+  function issueBlood(){
+    const group = document.getElementById("issueGroup").value;
+    const result = document.getElementById("issueResult");
+    for(let i = 0; i < donorCount; i++){
+      if(bloodGroups[i] === group && units[i] > 0){
+        units[i]--;
+        result.innerHTML = `<p class="status-ok">One unit of ${group} issued successfully.</p>`;
+        log(`Issued 1 unit of ${group} from donor ${names[i]}.`);
+        return;
+      }
+    }
+    result.innerHTML = `<p class="status-none">Sorry, no units available for ${group}.</p>`;
+    log(`Issue failed: no units available for ${group}.`);
+  }
+
+  // ---- 6. Search Nearby Hospitals ----
+  function showHospitalList(){
+    let items = HOSPITALS.map((h, i) => `<button onclick="showHospitalStock(${i})">${i+1}. ${h}</button>`).join("");
+    mainPanel.innerHTML = `
+      <h2>Hospitals Near You</h2>
+      <p>Select a hospital to check blood availability.</p>
+      <div>${items}</div>
+      <div id="hospitalDetail"></div>
+    `;
+  }
+
+  function showHospitalStock(h){
+    let rows = "";
+    for(let g = 0; g < GROUPS.length; g++){
+      const stock = hospitalStock[h][g];
+      rows += `<tr><td>${GROUPS[g]}</td><td class="${stock > 0 ? 'status-ok' : 'status-none'}">
+        ${stock > 0 ? stock + " unit(s) available" : "Not Available"}</td></tr>`;
+    }
+    document.getElementById("hospitalDetail").innerHTML = `
+      <h3>${HOSPITALS[h]}</h3>
+      <table>
+        <tr><th>Group</th><th>Status</th></tr>
+        ${rows}
+      </table>
+      <label>Check a specific blood group at this hospital</label>
+      <select id="hospitalGroup">
+        ${GROUPS.map(g => `<option value="${g}">${g}</option>`).join("")}
+      </select>
+      <button class="actionBtn" onclick="checkHospitalGroup(${h})">Check</button>
+      <div id="hospitalGroupResult"></div>
+    `;
+    log(`Viewed blood availability at ${HOSPITALS[h]}.`);
+  }
+
+  function checkHospitalGroup(h){
+    const group = document.getElementById("hospitalGroup").value;
+    const stock = hospitalStock[h][GROUPS.indexOf(group)];
+    document.getElementById("hospitalGroupResult").innerHTML = stock > 0
+      ? `<p class="status-ok">${HOSPITALS[h]} currently has ${stock} unit(s) of ${group} available.</p>`
+      : `<p class="status-none">Sorry, ${HOSPITALS[h]} does not have ${group} blood type available at the moment.</p>`;
+    log(`Checked ${group} at ${HOSPITALS[h]}.`);
+  }
+</script>
+
+</body>
+</html>

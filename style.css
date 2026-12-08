@@ -366,3 +366,14 @@ footer{border-top:1px solid var(--line);padding:2.4rem 0 5.5rem;color:var(--mute
 .tkt text{fill:var(--text);font-family:var(--font-head);font-size:11px;font-weight:700}
 .tkt .tsub{fill:var(--gold);font-weight:600}
 .project-body .note{color:var(--muted);font-size:.9rem;margin:1.1rem 0 0}
+
+/* ============ Blood Management System card ============ */
+.drop{fill:#FF5D73}
+.btile rect:first-child{fill:#141B2E;stroke:rgba(255,255,255,.22);stroke-width:1.4}
+.btile .bg{fill:var(--text);font-family:var(--font-head);font-size:17px;font-weight:700;text-anchor:middle}
+.btile .btrack{fill:rgba(255,255,255,.08)}
+.btile .bbar{fill:var(--emerald)}
+.btile .bsub{fill:var(--muted);font-size:10px;font-family:var(--font-body);text-anchor:middle}
+.btile.none rect:first-child{fill:rgba(255,93,115,.06);stroke:rgba(255,93,115,.35)}
+.btile.none .bg{fill:var(--muted)}
+.btile.none .bsub{fill:#FF5D73}

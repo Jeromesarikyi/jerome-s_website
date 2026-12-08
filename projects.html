@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Sarikyi Industries</title>
-<meta name="description" content="Projects by Jerome Sarikyi Kofi: JunctionRide, a bus ticket web app with a Node.js backend; PureBrain, an offline AI built from scratch in Python; and FlowForge, a node-based visual data flow editor.">
+<meta name="description" content="Projects by Jerome Sarikyi Kofi: JunctionRide, a bus ticket web app; PureBrain, an offline AI in Python; FlowForge, a visual data flow editor; and a C++ Blood Management System.">
 <meta name="theme-color" content="#0B0F19">
 <meta property="og:title" content="Projects | Sarikyi Industries">
-<meta property="og:description" content="Projects by Jerome Sarikyi Kofi: JunctionRide, a bus ticket web app with a Node.js backend; PureBrain, an offline AI built from scratch in Python; and FlowForge, a node-based visual data flow editor.">
+<meta property="og:description" content="Projects by Jerome Sarikyi Kofi: JunctionRide, a bus ticket web app; PureBrain, an offline AI in Python; FlowForge, a visual data flow editor; and a C++ Blood Management System.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Cpath d='M40 20c-2-3-6-4-9-4-5 0-8 2-8 6 0 9 18 5 18 15 0 4-4 7-10 7-4 0-8-1-11-5' fill='none' stroke='%2300E5FF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -152,6 +152,30 @@
         </svg>
       </div>
     </article>
+    <article class="project" id="bloodmanagement">
+      <div class="project-body">
+        <span class="kicker">C++ and HTML, group project</span>
+        <h3>Blood Management System</h3>
+        <p>A menu-driven blood bank program that records donors, tracks the units available for each blood group, issues blood on request, and shows which nearby hospitals have a needed blood type in stock. Built as a C++ console application for CSSD 102 (Programming with C++), with an interactive HTML version you can try in the browser.</p>
+        <ul class="feat">
+          <li><svg class="icon"><use href="#i-check"/></svg> Donor records with full input validation</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Stock counts for all 8 blood groups, with one-click blood issue</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Hospital search across 5 nearby hospitals</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Written with arrays, functions and loops only, with no classes or pointers</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="bloodmanagement/index.html" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-out"/></svg> Live demo</a>
+        </div>
+        <p class="note">The live demo is the HTML version of the C++ program. Its data resets when you reload the page.</p>
+      </div>
+      <div class="project-viz" aria-hidden="true">
+        <svg viewBox="0 0 400 300" role="img">
+          <path class="drop" d="M200 12 C200 12 181 36 181 49 a19 19 0 0 0 38 0 C219 36 200 12 200 12 Z"/>
+          <g class="btile"><rect x="35" y="84" width="72" height="76" rx="12"/><text class="bg" x="71" y="116">A+</text><rect class="btrack" x="45" y="136" width="52" height="6" rx="3"/><rect class="bbar" x="45" y="136" width="36" height="6" rx="3"/><text class="bsub" x="71" y="154">5 units</text></g><g class="btile"><rect x="121" y="84" width="72" height="76" rx="12"/><text class="bg" x="157" y="116">A-</text><rect class="btrack" x="131" y="136" width="52" height="6" rx="3"/><rect class="bbar" x="131" y="136" width="22" height="6" rx="3"/><text class="bsub" x="157" y="154">3 units</text></g><g class="btile none"><rect x="207" y="84" width="72" height="76" rx="12"/><text class="bg" x="243" y="116">B+</text><rect class="btrack" x="217" y="136" width="52" height="6" rx="3"/><text class="bsub" x="243" y="154">none</text></g><g class="btile"><rect x="293" y="84" width="72" height="76" rx="12"/><text class="bg" x="329" y="116">B-</text><rect class="btrack" x="303" y="136" width="52" height="6" rx="3"/><rect class="bbar" x="303" y="136" width="14" height="6" rx="3"/><text class="bsub" x="329" y="154">2 units</text></g><g class="btile"><rect x="35" y="176" width="72" height="76" rx="12"/><text class="bg" x="71" y="208">AB+</text><rect class="btrack" x="45" y="228" width="52" height="6" rx="3"/><rect class="bbar" x="45" y="228" width="29" height="6" rx="3"/><text class="bsub" x="71" y="246">4 units</text></g><g class="btile none"><rect x="121" y="176" width="72" height="76" rx="12"/><text class="bg" x="157" y="208">AB-</text><rect class="btrack" x="131" y="228" width="52" height="6" rx="3"/><text class="bsub" x="157" y="246">none</text></g><g class="btile"><rect x="207" y="176" width="72" height="76" rx="12"/><text class="bg" x="243" y="208">O+</text><rect class="btrack" x="217" y="228" width="52" height="6" rx="3"/><rect class="bbar" x="217" y="228" width="44" height="6" rx="3"/><text class="bsub" x="243" y="246">6 units</text></g><g class="btile"><rect x="293" y="176" width="72" height="76" rx="12"/><text class="bg" x="329" y="208">O-</text><rect class="btrack" x="303" y="228" width="52" height="6" rx="3"/><rect class="bbar" x="303" y="228" width="7" height="6" rx="3"/><text class="bsub" x="329" y="246">1 units</text></g>
+          <text class="rowlbl" x="200" y="284">Units in stock by blood group</text>
+        </svg>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -185,6 +209,6 @@
 </a>
 <span class="fab-label">Chat on WhatsApp</span>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
